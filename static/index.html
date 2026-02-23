@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Context Manager</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Claude Code Context Manager</h1>
+            <p class="subtitle">Session Dashboard</p>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Sessions</div>
+                <div class="stat-value" id="total-sessions">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Messages</div>
+                <div class="stat-value" id="total-messages">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Output Tokens</div>
+                <div class="stat-value" id="total-tokens">--</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Active Projects</div>
+                <div class="stat-value" id="active-projects">--</div>
+            </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="controls">
+            <select id="project-filter" class="project-filter">
+                <option value="">All Projects</option>
+            </select>
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search sessions by project or prompt..."
+                autocomplete="off"
+            >
+            <button id="refresh-btn" class="btn">Refresh</button>
+        </div>
+
+        <!-- Sessions List -->
+        <div class="sessions-container">
+            <h2>Recent Sessions</h2>
+            <div id="sessions-list" class="sessions-list">
+                <div class="loading">Loading sessions...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Detail Modal -->
+    <div id="session-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Session Details</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-meta" id="modal-meta">
+                <!-- Session metadata -->
+            </div>
+            <div class="modal-summary" id="modal-summary">
+                <!-- Summary section -->
+            </div>
+            <!-- Tab Navigation -->
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="conversation" onclick="switchTab('conversation')">Conversation</button>
+                <button class="tab-btn" data-tab="insights" onclick="switchTab('insights')">Insights</button>
+                <button class="tab-btn" data-tab="coach" onclick="switchTab('coach')">Coach</button>
+            </div>
+            <!-- Tab Content -->
+            <div class="tab-content active" id="tab-conversation">
+                <div class="modal-body" id="modal-body">
+                    <!-- Conversation messages -->
+                </div>
+            </div>
+            <div class="tab-content" id="tab-insights">
+                <div class="insights-container" id="insights-container">
+                    <!-- Insights content populated by JS -->
+                </div>
+            </div>
+            <div class="tab-content" id="tab-coach">
+                <div class="coach-container" id="coach-container">
+                    <!-- Coach content populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
